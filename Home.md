@@ -75,6 +75,8 @@ Install Python packages (for now, soon happening as part of the *build*):
 ```
 $ cd ~/ros2_ws/src/ament/ament_package
 $ python3 setup.py install
+$ cd ~/ros2_ws/src/osrf_pycommon
+$ python3 setup.py install
 $ cd ~/ros2_ws/src/ament/ament_tools
 $ python3 setup.py install
 ```
