@@ -91,7 +91,9 @@ $ ament build
 
 ---
 
-If you have trouble setting up a virtual environment, try with the option `--without-pip`.
+If you have trouble setting up a virtual environment
+(for example with [this error](https://bugs.launchpad.net/ubuntu/+source/python3.4/+bug/1290847)),
+try with the option `--without-pip`.
 If that works, then install pip after sourcing the `activate` script for the virtual environment by downloading the tarball from pypi:
 
 https://pypi.python.org/pypi/pip
