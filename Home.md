@@ -89,6 +89,15 @@ $ ament build
 
 ## Troubleshooting
 
+---
+
+If you have trouble setting up a virtual environment, try with the option `--without-pip`.
+If that works, then install pip after sourcing the `activate` script for the virtual environment by downloading the tarball from pypi:
+
+https://pypi.python.org/pypi/pip
+
+---
+
 If you get this:
 
 ```
