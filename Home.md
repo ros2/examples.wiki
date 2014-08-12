@@ -87,6 +87,10 @@ $ cd ~/ros2_ws/
 $ ament build
 ```
 
+## Integration with Sublime Text 3
+
+You might want to use the sublime package to integrate with the ament build system: https://github.com/ament/sublime-ament
+
 ## Troubleshooting
 
 ---
