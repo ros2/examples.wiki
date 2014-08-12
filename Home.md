@@ -145,3 +145,5 @@ make: *** [all] Error 2
 ```
 
 Apparently this is caused by a conflict with Indigo's installation. To bypass it, make sure the ` /opt/ros/indigo/setup.bash` is not sourced.
+
+**Update: It seems that it's because package `std_msgs` has the same name. Unsetting the environmental variable `CMAKE_PREFIX_PATH` should do it as well**
