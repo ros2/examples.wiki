@@ -33,6 +33,8 @@ $ sudo apt-get install python-empy python3-empy  # from packages.ros.org
 Install RTI Connext Debian packages built by OSRF:
 Download the three Debian packages of the latest release from https://github.com/osrf/ndds-5.1.0/releases (at least *ubuntu8*) and install them using `dpkg -i`.
 
+Note, if you have trouble `wget`'ing those `.deb` files, remember you have to be logged in because it is a private repo for now.
+
 Add the following line to you `.bashrc` file:
 ```
 $ export RTI_LICENSE_FILE=path/to/rti_license.dat
