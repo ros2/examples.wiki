@@ -125,3 +125,23 @@ Try installing the jre:
 ```
 $ sudo apt-get install openjdk-7-jre
 ```
+
+#### Indigo installation issue
+
+```bash
+...
+Linking CXX executable userland
+/usr/bin/cmake -E cmake_link_script CMakeFiles/userland.dir/link.txt --verbose=1
+/usr/bin/c++   -std=c++0x -Wall    CMakeFiles/userland.dir/src/main.cpp.o  -o userland -rdynamic /tmp/ament_build_pkg/install/lib/libros_middleware_connext_cpp.so -ldl -lpthread /opt/ros/indigo/lib/libroscpp_serialization.so /opt/ros/indigo/lib/librostime.so -lboost_date_time /opt/ros/indigo/lib/libcpp_common.so -lboost_system -lboost_thread -lpthread -lconsole_bridge /opt/ros/indigo/lib/libroscpp_serialization.so /opt/ros/indigo/lib/librostime.so -lboost_date_time /opt/ros/indigo/lib/libcpp_common.so -lboost_system -lboost_thread -lconsole_bridge -Wl,-rpath,/tmp/ament_build_pkg/install/lib:/opt/ros/indigo/lib 
+CMakeFiles/userland.dir/src/main.cpp.o: In function `rosidl_generator_cpp::MessageTypeSupportHandle const& ros_middleware_interface::get_type_support_handle<std_msgs::Int32_<std::allocator<void> > >()':
+main.cpp:(.text._ZN24ros_middleware_interface23get_type_support_handleIN8std_msgs6Int32_ISaIvEEEEERKN20rosidl_generator_cpp24MessageTypeSupportHandleEv[_ZN24ros_middleware_interface23get_type_support_handleIN8std_msgs6Int32_ISaIvEEEEERKN20rosidl_generator_cpp24MessageTypeSupportHandleEv]+0x5): undefined reference to `rosidl_generator_cpp::MessageTypeSupportHandle const& ros_middleware_connext_cpp::get_type_support_handle<std_msgs::Int32_<std::allocator<void> > >()'
+collect2: error: ld returned 1 exit status
+make[2]: *** [userland] Error 1
+make[2]: Leaving directory `/tmp/ament_build_pkg/build/userland'
+make[1]: *** [CMakeFiles/userland.dir/all] Error 2
+make[1]: Leaving directory `/tmp/ament_build_pkg/build/userland'
+make: *** [all] Error 2
+
+```
+
+Apparently this is caused by a conflict with Indigo's installation. To bypass it, make sure the ` /opt/ros/indigo/setup.bash` is not sourced.
