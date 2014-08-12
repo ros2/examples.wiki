@@ -10,6 +10,14 @@ $ wget https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -O - | sud
 $ sudo apt-get update
 ```
 
+Also get the osrf (gazebo) debian repository:
+
+```
+$ sudo sh -c 'echo "deb http://packages.osrfoundation.org/gazebo/ubuntu `lsb_release -cs` main" > /etc/apt/sources.list.d/gazebo-latest.list'
+$ wget http://packages.osrfoundation.org/gazebo.key -O - | sudo apt-key add -
+$ sudo apt-get update
+```
+
 Then if you don't already have it, get Dirk's `vcstool`:
 
 ```
