@@ -59,6 +59,12 @@ Add the following line to you `.bashrc` file:
 $ export PTECH_LICENSE_FILE=path/to/prismtech.lic
 ```
 
+Make sure you have pip:
+
+```
+$ sudo apt-get install python3-pip
+```
+
 Set up a Python 3 virtual environment:
 ```
 $ pyvenv-3.4 --system-site-packages ~/ros2_ws/venv
