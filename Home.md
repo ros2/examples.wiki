@@ -2,6 +2,12 @@
 
 ## How to setup the development environment?
 
+If you don't already have it, get Dirk's `vcstool` (You will need to the ROS apt repository):
+
+```
+$ sudo apt-get install python-vcstool
+```
+
 Create a workspace and clone all repos:
 ```
 $ mkdir -p ~/ros2_ws/src
