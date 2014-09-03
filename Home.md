@@ -38,26 +38,56 @@ $ sudo apt-get update
 $ sudo apt-get install python-empy python3-empy  # from packages.ros.org
 ```
 
-Install RTI Connext Debian packages built by OSRF:
-Download the three Debian packages of the latest release from https://github.com/osrf/ndds-5.1.0/releases (at least *ubuntu8*) and install them using `dpkg -i`.
+### Install one or more DDS implementations
 
-Note, if you have trouble `wget`'ing those `.deb` files, remember you have to be logged in because it is a private repo for now.
+#### RTI Connext
 
-Add the following line to you `.bashrc` file:
+Add the following line to your `.bashrc` file:
 ```
 $ export RTI_LICENSE_FILE=path/to/rti_license.dat
 ```
 
-Install PrismTech OpenSplice Debian package built by OSRF:
-```
-$ sudo apt-get update
-$ sudo apt-get install libopensplice63  # from packages.osrfoundation.org
-```
+Choose one of the following options for RTI Connext.
+
+
+##### Debian packages built by OSRF
+
+These packages are not public due to pending license questions.
+Download the three Debian packages of the latest release from https://github.com/osrf/ndds-5.1.0/releases (at least *ubuntu8*) and install them using `dpkg -i`.
+
+Note, if you have trouble `wget`'ing those `.deb` files, remember you have to be logged in because it is a private repo for now.
+
+
+##### Official binary packages from RTI
+
+Install the packages provided by RTI - the Ubuntu 12.04 packages seem to work for us with Ubuntu 14.04.
+Source the `rti_set_bash_5.1.0` file to set the `NDDSHOME` environment variable.
+
+
+#### PrismTech OpenSplice
 
 Add the following line to you `.bashrc` file:
 ```
 $ export PTECH_LICENSE_FILE=path/to/prismtech.lic
 ```
+
+Choose one of the following options for PrismTech OpenSplice.
+
+
+##### Debian packages built by OSRF
+
+```
+$ sudo apt-get update
+$ sudo apt-get install libopensplice63  # from packages.osrfoundation.org
+```
+
+##### Official binary packages from RTI
+
+Install the packages provided by OpenSplice (we currently use 6.4.1p2).
+Source the `release.com` file to set the `OSPL_HOME` environment variable.
+
+
+### Setting up Python environment
 
 Make sure you have pip:
 
@@ -81,15 +111,20 @@ $ cd ~/ros2_ws/src/ament/ament_tools
 $ python3 setup.py install
 ```
 
+
+### Build the prototype
+
 Build the workspace:
 ```
 $ cd ~/ros2_ws/
 $ ament build
 ```
 
+
 ## Integration with Sublime Text 3
 
 You might want to use the sublime package to integrate with the ament build system: https://github.com/ament/sublime-ament
+
 
 ## Troubleshooting
 
