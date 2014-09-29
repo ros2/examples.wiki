@@ -97,7 +97,7 @@ Source the `release.com` file to set the `OSPL_HOME` environment variable.
 
 ```
 $ cd ~/ros2_ws/
-$ src/ament/ament_tools/scripts/ament.py build --build-tests
+$ src/ament/ament_tools/scripts/ament.py build --build-tests --symlink-install
 ```
 
 
