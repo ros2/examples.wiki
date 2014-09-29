@@ -47,6 +47,12 @@ Add the following line to your `.bashrc` file:
 $ export RTI_LICENSE_FILE=path/to/rti_license.dat
 ```
 
+You also need a Java runtime installed to run the RTI code generator:
+
+```
+$ sudo apt-get install openjdk-7-jre
+```
+
 Choose one of the following options for RTI Connext.
 
 
@@ -87,80 +93,14 @@ Install the packages provided by OpenSplice (we currently use 6.4.1p2).
 Source the `release.com` file to set the `OSPL_HOME` environment variable.
 
 
-### Setting up Python environment
+### Build the prototype using the bootstrap script from ament_tools
 
-Make sure you have pip:
-
-```
-$ sudo apt-get install python3-pip
-```
-
-Set up a Python 3 virtual environment:
-```
-$ pyvenv-3.4 --system-site-packages ~/ros2_ws/venv
-$ . ~/ros2_ws/venv/bin/activate
-```
-
-Install Python packages (for now, soon happening as part of the *build*):
-```
-$ cd ~/ros2_ws/src/ament/ament_package
-$ python3 setup.py install
-$ cd ~/ros2_ws/src/osrf_pycommon
-$ python3 setup.py install
-$ cd ~/ros2_ws/src/ament/ament_tools
-$ python3 setup.py install
-```
-
-
-### Build the prototype
-
-Build the workspace:
 ```
 $ cd ~/ros2_ws/
-$ ament build
+$ src/ament/ament_tools/scripts/ament.py build --build-tests
 ```
 
 
 ## Integration with Sublime Text 3
 
 You might want to use the sublime package to integrate with the ament build system: https://github.com/ament/sublime-ament
-
-
-## Troubleshooting
-
----
-
-If you have trouble setting up a virtual environment
-(for example with [this error](https://bugs.launchpad.net/ubuntu/+source/python3.4/+bug/1290847)),
-try with the option `--without-pip`.
-If that works, then install pip after sourcing the `activate` script for the virtual environment by downloading the tarball from pypi:
-
-https://pypi.python.org/pypi/pip
-
----
-
-If you get this:
-
-```
-Generating: /tmp/ament_build_pkg/build/std_msgs/rosidl_typesupport_connext_cpp/std_msgs/dds_connext/Int32_.h/cpp
-/usr/bin/rtiddsgen2: 3: exec: java: not found
-Traceback (most recent call last):
-  File "/tmp/ament_build_pkg/install/share/rosidl_typesupport_connext_cpp/cmake/../../../lib/rosidl_typesupport_connext_cpp/rosidl_typesupport_connext_cpp", line 62, in <module>
-    sys.exit(main())
-  File "/tmp/ament_build_pkg/install/share/rosidl_typesupport_connext_cpp/cmake/../../../lib/rosidl_typesupport_connext_cpp/rosidl_typesupport_connext_cpp", line 48, in main
-    args.idl_pp,
-  File "/tmp/ament_build_pkg/install/lib/python3/dist-packages/rosidl_typesupport_connext_cpp/__init__.py", line 41, in generate_dds_connext_cpp
-    subprocess.check_call(cmd)
-  File "/usr/lib/python3.4/subprocess.py", line 557, in check_call
-    raise CalledProcessError(retcode, cmd)
-subprocess.CalledProcessError: Command '['/usr/bin/rtiddsgen2', '-d', '/tmp/ament_build_pkg/build/std_msgs/rosidl_typesupport_connext_cpp/std_msgs/dds_connext', '-language', 'C++', '-namespace', '-replace', '/tmp/ament_build_pkg/build/std_msgs/rosidl_generator_dds_idl/std_msgs/dds_connext/Int32_.idl']' returned non-zero exit status 127
-make[2]: *** [rosidl_typesupport_connext_cpp/std_msgs/dds_connext/Int32_.h] Error 1
-make[1]: *** [CMakeFiles/std_msgs__dds_connext_cpp.dir/all] Error 2
-make: *** [all] Error 2
-```
-
-Try installing the jre:
-
-```
-$ sudo apt-get install openjdk-7-jre
-```
