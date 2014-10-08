@@ -87,7 +87,7 @@ $ sudo apt-get update
 $ sudo apt-get install libopensplice63  # from packages.osrfoundation.org
 ```
 
-##### Official binary packages from RTI
+##### Official binary packages from PrismTech
 
 Install the packages provided by [OpenSplice](http://www.prismtech.com/opensplice/opensplice-dds-community/software-downloads) (we currently use 6.4.1p2).
 Source the `release.com` file to set the `OSPL_HOME` environment variable.
