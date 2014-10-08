@@ -66,7 +66,7 @@ Note, if you have trouble `wget`'ing those `.deb` files, remember you have to be
 
 ##### Official binary packages from RTI
 
-Install the packages provided by RTI - the Ubuntu 12.04 packages seem to work for us with Ubuntu 14.04.
+Install the packages provided by [RTI](http://www.rti.com/downloads/index.html) - the Ubuntu 12.04 packages seem to work for us with Ubuntu 14.04.
 Source the `rti_set_bash_5.1.0` file to set the `NDDSHOME` environment variable.
 
 
@@ -89,7 +89,7 @@ $ sudo apt-get install libopensplice63  # from packages.osrfoundation.org
 
 ##### Official binary packages from RTI
 
-Install the packages provided by OpenSplice (we currently use 6.4.1p2).
+Install the packages provided by [OpenSplice](http://www.prismtech.com/opensplice/opensplice-dds-community/software-downloads) (we currently use 6.4.1p2).
 Source the `release.com` file to set the `OSPL_HOME` environment variable.
 
 
