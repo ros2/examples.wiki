@@ -1,4 +1,4 @@
-# Welcome to the ROS 2 examples wiki!
+# ROS 2 examples
 
 ## How to setup the development environment?
 
