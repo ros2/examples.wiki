@@ -32,10 +32,10 @@ $ wget https://raw.githubusercontent.com/ros2/examples/master/ros2.repos
 $ vcs import ~/ros2_ws/src < ros2.repos
 ```
 
-Install Python3 EmPy package (custom packages which don't collide):
+Install Python3 EmPy package (custom packages which don't collide) and setuptools:
 ```
 $ sudo apt-get update
-$ sudo apt-get install python-empy python3-empy  # from packages.ros.org
+$ sudo apt-get install python-empy python3-empy python3-setuptools # python-empy and python3-empy from packages.ros.org
 ```
 
 ### Install one or more DDS implementations
