@@ -1,0 +1,127 @@
+## ROS 2.0 setup on Windows
+
+This guide is about how to setup a development environment for ROS2 on Windows.
+
+### Prerequisites
+
+First you'll need Windows 8.1 and Visual Studio 2013 installed.
+
+### Install Chocolatey
+
+Chocolatey is a package manager for Windows, install it by follow their installation instructions:
+
+https://chocolatey.org/
+
+You'll use Chocolatey to install some other developer tools.
+
+### Installing Build Tools
+
+Press the windows key and type `visual studio tools`, which should find a folder called "Visual Studio Tools".
+
+In that folder there will be a shortcut called "VS2013 x64 Native Tools Command Prompt".
+Right click on this shortcut and select "Run as administrator".
+This will open a cmd prompt with the Visual Studio tools on the `PATH` and running as administrator's permissions.
+
+Anytime you are doing anything you should use this command prompt so that, for example, cmake can find the C compiler and commands like `msbuild` are on the `PATH`.
+
+It is probably worth right clicking on the shortcut, selecting properties, then advanced and checking the run as administrator box so that it always opens as administrator.
+Then you can right click it again and say pin to taskbar so it's easy to get to.
+
+Next we can actually install some dependencies.
+
+First install git:
+
+```
+> choco install git
+```
+
+Then Python 3:
+
+```
+> choco install python
+```
+
+Also install CMake:
+
+```
+> choco install cmake
+```
+
+You may need to close the cmd prompt and open a new one, but at this point you should be able to run `git`, `python`, and `cmake`.
+
+### Installing Developer Tools
+
+Now we are ready to install some our tools that we use to help in developing ROS 2, but first we need to put Python's `Scripts` folder on the path.
+We need to do this so that installed python packages with scripts can be run directly from the prompt.
+
+So, push the windows key and type `environment`, then select "Edit the system environment variables".
+Then select the "Environment Variables..." button and edit the entry for the `PATH` under the "system environment variable", adding `C:\tools\python\Scripts;` to the end.
+You might need to open a new cmd prompt for this to take effect.
+
+Now we can actually install those tools, start with `vcstool`:
+
+```
+> pip install vcstool
+```
+
+You can test it out by just running `vcs` (you should be able to do this in the same cmd prompt).
+
+Also, you should install wget:
+
+```
+> choco install wget
+```
+
+### Getting the Source Code
+
+Now that we have the development tools we can get the ROS 2 source code.
+
+First setup a development folder, I use `C:\dev\ros2`:
+
+```
+> md \dev\ros2\src
+> cd \dev\ros2
+```
+
+Get the `ros2.repos` file which defines the repositories to clone from:
+
+```
+> wget https://raw.githubusercontent.com/ros2/examples/master/ros2.repos --no-check-certificate
+```
+
+Next you can use `vcs` to import the repositories listed in the `ros2.repos` file:
+
+```
+> vcs import src < ros2.repos
+```
+
+### Getting a DDS Vendor
+
+You'll also need a DDS Vendor available for ROS to build against.
+In this example I'll use PrismTech's OpenSplice, so go to their website and login to download their Windows binary for 64-bit and Visual Studio 2013:
+
+http://www.prismtech.com/dds-community/software-downloads
+
+Once you've downloaded their archive, extract it somewhere, I'll extract mine to `C:\dev\opensplice`.
+
+### Installing a few dependencies
+
+Next install `EmPy`:
+
+```
+> pip install empy
+```
+
+### Building the ROS 2 Code
+
+In order to build the ROS 2 Code you must first "source" the `release.bat` file provided by OpenSplice:
+
+```
+> call C:\dev\opensplice\HDE\x86_64.win64\release.bat
+```
+
+Then simply run this command in the `\dev\ros2` folder:
+
+```
+> python src\ament\ament_tools\scripts\ament.py build
+```
