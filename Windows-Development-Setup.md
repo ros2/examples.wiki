@@ -4,7 +4,7 @@ This guide is about how to setup a development environment for ROS2 on Windows.
 
 ### Prerequisites
 
-First you'll need Windows 8.1 and Visual Studio 2013 installed.
+First you'll need Windows 8.1 and Visual Studio 14.0 2015 installed.
 
 ### Install Chocolatey
 
@@ -98,11 +98,32 @@ Next you can use `vcs` to import the repositories listed in the `ros2.repos` fil
 ### Getting a DDS Vendor
 
 You'll also need a DDS Vendor available for ROS to build against.
+There is support for PrismTech's OpenSplice as well as RTI's Connext DDS.
+
+#### OpenSplice
+
 In this example I'll use PrismTech's OpenSplice, so go to their website and login to download their Windows binary for 64-bit and Visual Studio 2013:
 
 http://www.prismtech.com/dds-community/software-downloads
 
 Once you've downloaded their archive, extract it somewhere, I'll extract mine to `C:\dev\opensplice`.
+
+Also, for now you'll need to patch OpenSplice with this diff:
+
+```diff
+--- C:\dev\opensplice\HDE\x86_64.win64\include\include\os_stdlib.h
++++ (clipboard)
+@@ -66,7 +66,9 @@
+ 
+ #define MAXHOSTNAMELEN MAX_HOSTNAME_LEN
+ 
++#if _MSC_VER < 1900
+ OS_API extern int snprintf(char *s, size_t n, const char *format, ...);
++#endif
+ 
+ OS_API extern char *optarg;
+ OS_API extern int optind, opterr;
+```
 
 ### Installing a few dependencies
 
