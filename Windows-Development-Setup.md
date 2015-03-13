@@ -32,19 +32,19 @@ Next we can actually install some dependencies.
 First install git:
 
 ```
-> choco install git
+> choco install -y git
 ```
 
 Then Python 3:
 
 ```
-> choco install python
+> choco install -y python
 ```
 
 Also install CMake:
 
 ```
-> choco install cmake
+> choco install -y cmake
 ```
 
 You may need to close the cmd prompt and open a new one, but at this point you should be able to run `git`, `python`, and `cmake`.
@@ -69,7 +69,7 @@ You can test it out by just running `vcs` (you should be able to do this in the 
 Also, you should install wget:
 
 ```
-> choco install wget
+> choco install -y wget
 ```
 
 ### Getting the Source Code
