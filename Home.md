@@ -38,6 +38,13 @@ $ sudo apt-get update
 $ sudo apt-get install build-essential cmake python-empy python3-empy python3-setuptools # python-empy and python3-empy from packages.ros.org
 ```
 
+The setuptools version shipped with Ubuntu Trusty is not recent enough - we require at least version 8.2 (see https://bitbucket.org/pypa/setuptools/pull-request/85/):
+```
+$ sudo apt-get update
+$ sudo apt-get install python3-pip
+$ sudo pip3 install -U setuptools
+```
+
 ### Install one or more DDS implementations
 
 #### RTI Connext
