@@ -21,7 +21,7 @@ $ sudo apt-get update
 Then if you don't already have it, get Dirk's `vcstool`:
 
 ```
-$ sudo apt-get install python-vcstool
+$ sudo apt-get install python3-vcstool
 ```
 
 Create a workspace and clone all repos:
