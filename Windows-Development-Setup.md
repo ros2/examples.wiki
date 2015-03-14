@@ -125,6 +125,8 @@ Also, for now you'll need to patch OpenSplice with this diff:
  OS_API extern int optind, opterr;
 ```
 
+There's an already patched tarball here: https://github.com/osrf/opensplice/releases/download/6.4.0-0/opensplice-Win64VS2013-with-VS2015-patch.zip
+
 ### Installing a few dependencies
 
 Next install `EmPy`:
