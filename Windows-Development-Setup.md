@@ -18,7 +18,7 @@ You'll use Chocolatey to install some other developer tools.
 
 Press the windows key and type `visual studio tools`, which should find a folder called "Visual Studio Tools".
 
-In that folder there will be a shortcut called "VS2013 x64 Native Tools Command Prompt".
+In that folder there will be a shortcut called "VS2015 x64 Native Tools Command Prompt".
 Right click on this shortcut and select "Run as administrator".
 This will open a cmd prompt with the Visual Studio tools on the `PATH` and running as administrator's permissions.
 
