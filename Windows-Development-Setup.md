@@ -150,3 +150,8 @@ Then simply run this command in the `\dev\ros2` folder:
 ```
 > python src\ament\ament_tools\scripts\ament.py build
 ```
+
+NOTE (esteve): I had to install Visual C++ 2010 Express because Python 3.4.1 now requires Visual C++ 10.0 to compile extensions:
+
+https://www.visualstudio.com/en-us/downloads#d-2010-express
+http://stackoverflow.com/questions/28251314/error-microsoft-visual-c-10-0-is-required-unable-to-find-vcvarsall-bat
