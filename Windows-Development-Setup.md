@@ -72,6 +72,8 @@ Also, you should install wget:
 > choco install -y wget
 ```
 
+NOTE: as of 20150323, wget can't be installed through Chocolatey. You'll need to manually download a version of wget for Windows (e.g. https://code.google.com/p/osspack32/downloads/detail?name=wget-1.14.exe&can=2&q=)
+
 ### Getting the Source Code
 
 Now that we have the development tools we can get the ROS 2 source code.
