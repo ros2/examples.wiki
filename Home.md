@@ -91,7 +91,7 @@ Choose one of the following options for PrismTech OpenSplice.
 
 ```
 $ sudo apt-get update
-$ sudo apt-get install libopensplice63  # from packages.osrfoundation.org
+$ sudo apt-get install libopensplice64  # from packages.osrfoundation.org
 ```
 
 ##### Official binary packages from PrismTech
