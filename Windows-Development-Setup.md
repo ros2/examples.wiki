@@ -151,6 +151,10 @@ Then simply run this command in the `\dev\ros2` folder:
 > python src\ament\ament_tools\scripts\ament.py build
 ```
 
+----
+
+### Troubleshooting
+
 NOTE (esteve): I had to install Visual C++ 2010 Express too (in addition to Visual Studio 2015) because Python 3.4.1 now requires Visual C++ 10.0 to compile extensions:
 
 https://www.visualstudio.com/en-us/downloads#d-2010-express
