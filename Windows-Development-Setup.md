@@ -155,3 +155,5 @@ NOTE (esteve): I had to install Visual C++ 2010 Express too (in addition to Visu
 
 https://www.visualstudio.com/en-us/downloads#d-2010-express
 http://stackoverflow.com/questions/28251314/error-microsoft-visual-c-10-0-is-required-unable-to-find-vcvarsall-bat
+
+Follow up (wjwwood), you can also just install Trollius from `pip` before building since it will then get it as a Python wheel which doesn't require compiling, e.g. `pip install trollius`.
