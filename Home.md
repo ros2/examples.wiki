@@ -1,5 +1,7 @@
 # ROS 2 examples
 
+(For Windows see: https://github.com/ros2/examples/wiki/Windows-Development-Setup)
+
 ## How to setup the development environment?
 
 First make sure you have the ROS apt repositories added to your system, if not:
