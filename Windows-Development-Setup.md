@@ -137,6 +137,12 @@ Next install `EmPy`:
 > pip install empy
 ```
 
+Next install `Nose`:
+
+```
+> pip install nose
+```
+
 ### Building the ROS 2 Code
 
 In order to build the ROS 2 Code you must first "source" the `release.bat` file provided by OpenSplice:
