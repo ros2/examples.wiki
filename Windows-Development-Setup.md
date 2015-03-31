@@ -167,7 +167,7 @@ Also install `trollius` now so that it uses the wheel rather than trying to inst
 Next install cppcheck:
 
 ```
-> choco install cppcheck
+> choco install -y cppcheck
 ```
 
 ### Building the ROS 2 Code
