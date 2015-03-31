@@ -218,4 +218,4 @@ In a separate shell you can do the same, but instead run the `listener`:
 > ./install/bin/listener
 ```
 
-Note: it is not recommended to building in the same shell that you've sourced the `local_setup.bat`.
+Note: it is not recommended to build in the same cmd prompt that you've sourced the `local_setup.bat`.
