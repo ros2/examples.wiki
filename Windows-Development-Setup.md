@@ -66,13 +66,11 @@ Now we can actually install those tools, start with `vcstool`:
 
 You can test it out by just running `vcs` (you should be able to do this in the same cmd prompt).
 
-Also, you should install wget:
+Also, you should install `curl`:
 
 ```
-> choco install -y wget
+> choco install -y curl
 ```
-
-NOTE: as of 20150323, wget can't be installed through Chocolatey. You'll need to manually download a version of wget for Windows (e.g. https://code.google.com/p/osspack32/downloads/detail?name=wget-1.14.exe&can=2&q=)
 
 ### Getting the Source Code
 
@@ -88,7 +86,7 @@ First setup a development folder, I use `C:\dev\ros2`:
 Get the `ros2.repos` file which defines the repositories to clone from:
 
 ```
-> wget https://raw.githubusercontent.com/ros2/examples/master/ros2.repos --no-check-certificate
+> curl -sk https://raw.githubusercontent.com/ros2/examples/windows/ros2.repos -o ros2.repos
 ```
 
 Next you can use `vcs` to import the repositories listed in the `ros2.repos` file:
@@ -104,7 +102,14 @@ There is support for PrismTech's OpenSplice as well as RTI's Connext DDS.
 
 #### OpenSplice
 
-In this example I'll use PrismTech's OpenSplice, so go to their website and login to download their Windows binary for 64-bit and Visual Studio 2013:
+In this example I'll use PrismTech's OpenSplice.
+You can go to their website and login to download their VS2013 binary and then patch it for VS2015 or you can just download the pre-patched version from our OpenSplice fork on GitHub:
+
+https://github.com/osrf/opensplice/releases/download/6.4.0-0/opensplice-Win64VS2013-with-VS2015-patch.zip
+
+Once downloaded you can extract it somewhere, I use `C:\dev\opensplice`, and the continue to the next step of the installation process.
+
+If you want to do it yourself, first download their Windows binary for 64-bit and Visual Studio 2013:
 
 http://www.prismtech.com/dds-community/software-downloads
 
@@ -127,26 +132,36 @@ Also, for now you'll need to patch OpenSplice with this diff:
  OS_API extern int optind, opterr;
 ```
 
-There's an already patched tarball here: https://github.com/osrf/opensplice/releases/download/6.4.0-0/opensplice-Win64VS2013-with-VS2015-patch.zip
-
 ### Installing a few dependencies
 
-Next install `EmPy`:
+First install the latest version of `setuptools` and `pip`:
 
 ```
-> pip install empy
+> pip install -U setuptools pip
 ```
 
-Next install `Nose`:
+Then you can continue installing other Python dependencies, install `EmPy`:
 
 ```
-> pip install nose
+> pip install EmPy
 ```
 
-Next install `PEP8`:
+Next install testing tools like `Nose` and others:
 
 ```
-> pip install pep8
+> pip install nose coverage mock
+```
+
+Next install linters and checkers like `flake8` and others:
+
+```
+> pip install flake8 pep8 pyflakes
+```
+
+Also install `trollius` now so that it uses the wheel rather than trying to install from source:
+
+```
+> pip install trollius
 ```
 
 ### Building the ROS 2 Code
@@ -163,13 +178,38 @@ Then simply run this command in the `\dev\ros2` folder:
 > python src\ament\ament_tools\scripts\ament.py build
 ```
 
-----
+You can additionally build the tests by adding the `--build-tests` option:
 
-### Troubleshooting
+```
+> python src\ament\ament_tools\scripts\ament.py build --build-tests
+```
 
-NOTE (esteve): I had to install Visual C++ 2010 Express too (in addition to Visual Studio 2015) because Python 3.4.1 now requires Visual C++ 10.0 to compile extensions:
+### Testing and Running
 
-https://www.visualstudio.com/en-us/downloads#d-2010-express
-http://stackoverflow.com/questions/28251314/error-microsoft-visual-c-10-0-is-required-unable-to-find-vcvarsall-bat
+You can run the tests using this command:
 
-Follow up (wjwwood), you can also just install Trollius from `pip` before building since it will then get it as a Python wheel which doesn't require compiling, e.g. `pip install trollius`.
+```
+> python src\ament\ament_tools\scripts\ament.py test ./src
+```
+
+Afterwards you can get a summary of the tests using this command:
+
+```
+> python src\ament\ament_tools\scripts\ament.py test_results ./src
+```
+
+You can run the built examples by opening a new `cmd.exe` sourcing the `local_setup.bat` file and then executing them directly, for example:
+
+```
+> call ./install/local_setup.bat
+> ./install/bin/talker
+```
+
+In a separate shell you can do the same, but instead run the `listener`:
+
+```
+> call ./install/local_setup.bat
+> ./install/bin/listener
+```
+
+Note: it is not recommended to building in the same shell that you've sourced the `local_setup.bat`.
