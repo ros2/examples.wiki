@@ -143,6 +143,12 @@ Next install `Nose`:
 > pip install nose
 ```
 
+Next install `PEP8`:
+
+```
+> pip install pep8
+```
+
 ### Building the ROS 2 Code
 
 In order to build the ROS 2 Code you must first "source" the `release.bat` file provided by OpenSplice:
