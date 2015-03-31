@@ -164,6 +164,12 @@ Also install `trollius` now so that it uses the wheel rather than trying to inst
 > pip install trollius
 ```
 
+Next install cppcheck:
+
+```
+> choco install cppcheck
+```
+
 ### Building the ROS 2 Code
 
 In order to build the ROS 2 Code you must first "source" the `release.bat` file provided by OpenSplice:
