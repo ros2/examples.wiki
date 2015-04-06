@@ -68,9 +68,13 @@ Choose one of the following options for RTI Connext.
 ##### Debian packages built by OSRF
 
 These packages are not public due to pending license questions.
-Download the three Debian packages of the latest release from https://github.com/osrf/ndds-5.1.0/releases (at least *ubuntu8*) and install them using `dpkg -i`.
+Download the three Debian packages of the latest release from https://github.com/osrf/rticonnextdds-src/releases and install them using `dpkg -i`.
+
+And two packages from here: https://github.com/osrf/rticonnextdds-messaging/releases/tag/ubuntu%2Ftrusty%2F5.1.0
 
 Note, if you have trouble `wget`'ing those `.deb` files, remember you have to be logged in because it is a private repo for now.
+
+Also add to your .bashrc `export NDDSHOME=/usr`
 
 
 ##### Official binary packages from RTI
