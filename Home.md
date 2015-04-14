@@ -126,3 +126,39 @@ Afterwards source the `local_setup.*` from the `install` / `install_isolated` fo
 ## Integration with Sublime Text 3
 
 You might want to use the sublime package to integrate with the ament build system: https://github.com/ament/sublime-ament
+
+## Troubleshooting
+
+### OS X
+
+If you upgrade to CLT 10.10.3, you might get this error:
+
+```
+[100%] Building CXX object CMakeFiles/rmw_connext_cpp.dir/src/functions.cpp.o
+In file included from /Users/william/ros2/src/ros2/rmw_connext/rmw_connext_cpp/src/functions.cpp:15:
+In file included from /Library/Developer/CommandLineTools/usr/bin/../include/c++/v1/iostream:38:
+In file included from /Library/Developer/CommandLineTools/usr/bin/../include/c++/v1/ios:216:
+In file included from /Library/Developer/CommandLineTools/usr/bin/../include/c++/v1/__locale:15:
+In file included from /Library/Developer/CommandLineTools/usr/bin/../include/c++/v1/string:439:
+In file included from /Library/Developer/CommandLineTools/usr/bin/../include/c++/v1/algorithm:628:
+In file included from /Library/Developer/CommandLineTools/usr/bin/../include/c++/v1/memory:604:
+/Library/Developer/CommandLineTools/usr/bin/../include/c++/v1/iterator:341:10: fatal error: '__debug' file not found
+#include <__debug>
+         ^
+1 error generated.
+make[2]: *** [CMakeFiles/rmw_connext_cpp.dir/src/functions.cpp.o] Error 1
+make[1]: *** [CMakeFiles/rmw_connext_cpp.dir/all] Error 2
+make: *** [all] Error 2
+```
+
+I found this SO solution to work (http://stackoverflow.com/a/29576048/671658):
+
+```
+$ echo '#define _LIBCPP_ASSERT(x, m) ((void)0)' | sudo tee -a /Library/Developer/CommandLineTools/usr/include/c++/v1/__debug > /dev/null
+```
+
+It can be undone with:
+
+```
+$ sudo rm /Library/Developer/CommandLineTools/usr/include/c++/v1/__debug
+```
