@@ -1,6 +1,11 @@
 # ROS 2 examples
 
-(For Windows see: https://github.com/ros2/examples/wiki/Windows-Development-Setup)
+You should use one of the following operating systems:
+* Ubuntu Trusty 14.04
+* OS X Yosemite 10.10
+* Windows 8.1 with Visual Studio 14.0 2015
+
+For Windows see: https://github.com/ros2/examples/wiki/Windows-Development-Setup
 
 ## How to setup the development environment?
 
