@@ -25,20 +25,6 @@ $ wget http://packages.osrfoundation.org/gazebo.key -O - | sudo apt-key add -
 $ sudo apt-get update
 ```
 
-Then if you don't already have it, get Dirk's `vcstool`:
-
-```
-$ sudo apt-get install python3-vcstool
-```
-
-Create a workspace and clone all repos:
-```
-$ mkdir -p ~/ros2_ws/src
-$ cd ~/ros2_ws
-$ wget https://raw.githubusercontent.com/ros2/examples/master/ros2.repos
-$ vcs import ~/ros2_ws/src < ros2.repos
-```
-
 Install GCC, G++ CMake, Python3 EmPy package (custom packages which don't collide) and setuptools:
 ```
 $ sudo apt-get update
@@ -51,6 +37,19 @@ The setuptools version shipped with Ubuntu Trusty is not recent enough - we requ
 $ sudo apt-get update
 $ sudo apt-get install python3-pip
 $ sudo pip3 install -U setuptools
+```
+
+Then if you don't already have it, get Dirk's `vcstool`:
+```
+$ sudo apt-get install python3-vcstool
+```
+
+Create a workspace and clone all repos:
+```
+$ mkdir -p ~/ros2_ws/src
+$ cd ~/ros2_ws
+$ wget https://raw.githubusercontent.com/ros2/examples/master/ros2.repos
+$ vcs import ~/ros2_ws/src < ros2.repos
 ```
 
 ### Install one or more DDS implementations
