@@ -131,6 +131,8 @@ You might want to use the sublime package to integrate with the ament build syst
 
 ### OS X
 
+#### Missing include with CLT 10.10.3
+
 If you upgrade to CLT 10.10.3, you might get this error:
 
 ```
@@ -162,6 +164,8 @@ It can be undone with:
 ```
 $ sudo rm /Library/Developer/CommandLineTools/usr/include/c++/v1/__debug
 ```
+
+#### Missing symbol when opencv (and therefore libjpeg, libtiff, and libpng) are installed with Homebrew
 
 If you have opencv installed you might get this:
 
