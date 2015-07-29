@@ -15,11 +15,10 @@ When filling an issue please make sure to:
 
 * A pull request should only focus on one change.
   Separate changes should go into separate pull requests.
-
 * A patch should be minimal in size and avoid any kind of unnecessary changes.
-
 * Always run CI jobs for all platforms for every pull request and include links to jobs the pull request.
   (If you don't have access to the Jenkins job someone will trigger the jobs for you.)
+* Before merging a pull request all changes should be squashed into a small number semantic commits to keep the history clear.
 
 
 ## Process
@@ -37,9 +36,7 @@ When filling an issue please make sure to:
 
 * Defensive programming: ensure that assumptions are hold as early as possible.
   E.g. check every return code and make sure to least throw an exception until the case is handled more gracefully.
-
 * All error messages must be directed to `stderr`.
-
 * Avoid using direct streaming (`<<`) to `stdout` / `stderr` to prevent interleaving between multiple threads.
 
 
@@ -48,5 +45,4 @@ When filling an issue please make sure to:
 The following bullets only mentioned what is not already checked for by the linters.
 
 * C / C++ includes should be grouped as well as order alphabetically in each group similar to Python imports.
-
 * Declare variables in the narrowest scope possible.
