@@ -26,8 +26,9 @@ $ wget http://packages.osrfoundation.org/gazebo.key -O - | sudo apt-key add -
 Install GCC, G++ CMake, Python3 EmPy package (custom packages which don't collide) and setuptools:
 ```
 $ sudo apt-get update
-$ sudo apt-get install build-essential cmake python-empy python3-empy python3-setuptools # python-empy and python3-empy from packages.ros.org
-$ sudo apt-get install cppcheck
+$ sudo apt-get install git wget
+$ sudo apt-get install build-essential cmake python-empy python3-empy python3-setuptools python3-nose # python-empy and python3-empy from packages.ros.org
+$ sudo apt-get install cppcheck libopencv-dev
 ```
 
 The setuptools version shipped with Ubuntu Trusty is not recent enough - we require at least version 8.2 (see https://bitbucket.org/pypa/setuptools/pull-request/85/):
