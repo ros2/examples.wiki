@@ -12,43 +12,43 @@ For Windows see: https://github.com/ros2/examples/wiki/Windows-Development-Setup
 First make sure you have the ROS apt repositories added to your system, if not:
 
 ```
-$ sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu `lsb_release -cs` main" > /etc/apt/sources.list.d/ros-latest.list'
-$ wget https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -O - | sudo apt-key add -
+sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu `lsb_release -cs` main" > /etc/apt/sources.list.d/ros-latest.list'
+wget https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -O - | sudo apt-key add -
 ```
 
 Also get the osrf (gazebo) debian repository:
 
 ```
-$ sudo sh -c 'echo "deb http://packages.osrfoundation.org/gazebo/ubuntu `lsb_release -cs` main" > /etc/apt/sources.list.d/gazebo-latest.list'
-$ wget http://packages.osrfoundation.org/gazebo.key -O - | sudo apt-key add -
+sudo sh -c 'echo "deb http://packages.osrfoundation.org/gazebo/ubuntu `lsb_release -cs` main" > /etc/apt/sources.list.d/gazebo-latest.list'
+wget http://packages.osrfoundation.org/gazebo.key -O - | sudo apt-key add -
 ```
 
 Install GCC, G++ CMake, Python3 EmPy package (custom packages which don't collide) and setuptools:
 ```
-$ sudo apt-get update
-$ sudo apt-get install git wget
-$ sudo apt-get install build-essential cmake python-empy python3-empy python3-setuptools python3-nose # python-empy and python3-empy from packages.ros.org
-$ sudo apt-get install cppcheck libopencv-dev
+sudo apt-get update
+sudo apt-get install git wget
+sudo apt-get install build-essential cmake python-empy python3-empy python3-setuptools python3-nose # python-empy and python3-empy from packages.ros.org
+sudo apt-get install cppcheck libopencv-dev
 ```
 
 The setuptools version shipped with Ubuntu Trusty is not recent enough - we require at least version 8.2 (see https://bitbucket.org/pypa/setuptools/pull-request/85/):
 ```
-$ sudo apt-get update
-$ sudo apt-get install python3-pip
-$ sudo pip3 install -U setuptools
+sudo apt-get update
+sudo apt-get install python3-pip
+sudo pip3 install -U setuptools
 ```
 
 Then if you don't already have it, get Dirk's `vcstool`:
 ```
-$ sudo apt-get install python3-vcstool
+sudo apt-get install python3-vcstool
 ```
 
 Create a workspace and clone all repos:
 ```
-$ mkdir -p ~/ros2_ws/src
-$ cd ~/ros2_ws
-$ wget https://raw.githubusercontent.com/ros2/examples/master/ros2.repos
-$ vcs import ~/ros2_ws/src < ros2.repos
+mkdir -p ~/ros2_ws/src
+cd ~/ros2_ws
+wget https://raw.githubusercontent.com/ros2/examples/master/ros2.repos
+vcs import ~/ros2_ws/src < ros2.repos
 ```
 
 ### Install one or more DDS implementations
@@ -57,17 +57,16 @@ $ vcs import ~/ros2_ws/src < ros2.repos
 
 Add the following line to your `.bashrc` file:
 ```
-$ export RTI_LICENSE_FILE=path/to/rti_license.dat
+export RTI_LICENSE_FILE=path/to/rti_license.dat
 ```
 
 You also need a Java runtime installed to run the RTI code generator:
 
 ```
-$ sudo apt-get install openjdk-7-jre
+sudo apt-get install openjdk-7-jre
 ```
 
 Choose one of the following options for RTI Connext.
-
 
 ##### Debian packages built by OSRF
 
@@ -78,28 +77,25 @@ Note, if you have trouble `wget`'ing those `.deb` files, remember you have to be
 
 Also add to your .bashrc `export NDDSHOME=/usr`
 
-
 ##### Official binary packages from RTI
 
 Install the packages provided by [RTI](http://www.rti.com/downloads/connext-files.html#DOWNLOAD) - the Ubuntu 12.04 packages seem to work for us with Ubuntu 14.04.
 Source the `rti_set_bash_5.1.0` file to set the `NDDSHOME` environment variable.
 
-
 #### PrismTech OpenSplice
 
 Add the following line to you `.bashrc` file:
 ```
-$ export PTECH_LICENSE_FILE=path/to/prismtech.lic
+export PTECH_LICENSE_FILE=path/to/prismtech.lic
 ```
 
 Choose one of the following options for PrismTech OpenSplice.
 
-
 ##### Debian packages built by OSRF
 
 ```
-$ sudo apt-get update
-$ sudo apt-get install libopensplice64  # from packages.osrfoundation.org
+sudo apt-get update
+sudo apt-get install libopensplice64  # from packages.osrfoundation.org
 ```
 
 ##### Official binary packages from PrismTech
@@ -107,23 +103,21 @@ $ sudo apt-get install libopensplice64  # from packages.osrfoundation.org
 Install the packages provided by [OpenSplice](http://www.prismtech.com/dds-community/software-downloads) (we currently use 6.4.1p2).
 Source the `release.com` file to set the `OSPL_HOME` environment variable.
 
-
 ### Build the prototype using the bootstrap script from ament_tools
 
 ```
-$ cd ~/ros2_ws/
-$ src/ament/ament_tools/scripts/ament.py build --build-tests --symlink-install
+cd ~/ros2_ws/
+src/ament/ament_tools/scripts/ament.py build --build-tests --symlink-install
 ```
 Note: if you are having trouble compiling all examples and this is preventing you from completing a successful build, you can usine `AMENT_IGNORE` is that same manner as [`CATKIN_IGNORE`](https://github.com/ros-infrastructure/rep/blob/master/rep-0128.rst) to ignore the subtree or remove the folder from the workspace. Take for instance: you would like to avoid installing the large opencv library. Well then simply `$ touch AMENT_IGNORE` file in the `cam2image` demo directory to leave it out of the build process.
 
 Optionally build all packages in isolation:
 
 ```
-$ src/ament/ament_tools/scripts/ament.py build --build-tests --symlink-install --isolated
+src/ament/ament_tools/scripts/ament.py build --build-tests --symlink-install --isolated
 ```
 
 Afterwards source the `local_setup.*` from the `install` / `install_isolated` folder. 
-
 
 ## Integration with Sublime Text 3
 
