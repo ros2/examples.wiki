@@ -103,6 +103,10 @@ sudo apt-get install libopensplice64  # from packages.osrfoundation.org
 Install the packages provided by [OpenSplice](http://www.prismtech.com/dds-community/software-downloads) (we currently use 6.4.1p2).
 Source the `release.com` file to set the `OSPL_HOME` environment variable.
 
+##### Building OpenSplice from source
+
+If you build OpenSplice from source, be sure to remember to following the INSTALL.txt instructions and manually replace the @@INSTALLDIR@@ placeholder in the OpenSplice install/HDE/x86_64.linux/release.com
+
 ### Build the prototype using the bootstrap script from ament_tools
 
 ```
