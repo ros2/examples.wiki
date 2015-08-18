@@ -135,6 +135,24 @@ You might want to use the sublime package to integrate with the ament build syst
 
 ## Troubleshooting
 
+### Multiple Host Interference
+
+If you're running multiple instances on the same network you may get interference. To avoid this you can set the environment variable `ROS_DOMAIN_ID` to a different integer, the default is zero. This will define the DDS domain id for your system. 
+
+#### On OpenSplice
+
+If you are using OpenSplice you will need to change the config file. It should be accessable via `OSPL_URI` in your environment. You can either edit the file in place or make a copy and update your environment variable to point to the new copy. 
+
+replace:
+```
+      <Id>0</Id>
+```
+with:
+```
+      <Id>${ROS_DOMAIN_ID}</Id>
+```
+In the debian packages this file is /usr/etc/opensplice/config/ospl.xml by default.
+
 ### OS X
 
 #### Missing include with CLT 10.10.3
