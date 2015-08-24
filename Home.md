@@ -153,6 +153,13 @@ with:
 ```
 In the debian packages this file is /usr/etc/opensplice/config/ospl.xml by default.
 
+To do this quickly use the following
+```
+cp /usr/etc/opensplice/config/ospl.xml ~
+sed -i 's|<Id>0</Id>|<Id>${ROS_DOMAIN_ID}</Id>|' ~/ospl.xml
+echo export OSPL_URI=file://$HOME/ospl.xml >> ~/.bashrc
+```
+
 ### OS X
 
 #### Missing include with CLT 10.10.3
