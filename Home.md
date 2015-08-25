@@ -5,6 +5,7 @@ You should use one of the following operating systems:
 * OS X Yosemite 10.10
 * Windows 8.1 with Visual Studio 14.0 2015
 
+For OSX see: https://github.com/ros2/examples/wiki/OSX-Development-Setup
 For Windows see: https://github.com/ros2/examples/wiki/Windows-Development-Setup
 
 ## How to setup the development environment?
@@ -13,35 +14,29 @@ First make sure you have the ROS apt repositories added to your system, if not:
 
 ```
 sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu `lsb_release -cs` main" > /etc/apt/sources.list.d/ros-latest.list'
-wget https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -O - | sudo apt-key add -
+sudo apt-key adv --keyserver ha.pool.sks-keyservers.net --recv-keys 421C365BD9FF1F717815A3895523BAEEB01FA116
 ```
 
 Also get the osrf (gazebo) debian repository:
 
 ```
 sudo sh -c 'echo "deb http://packages.osrfoundation.org/gazebo/ubuntu `lsb_release -cs` main" > /etc/apt/sources.list.d/gazebo-latest.list'
-wget http://packages.osrfoundation.org/gazebo.key -O - | sudo apt-key add -
+sudo apt-key adv --keyserver ha.pool.sks-keyservers.net --recv-keys D2486D2DD83DB69272AFE98867170598AF249743
 ```
 
 Install GCC, G++ CMake, Python3 EmPy package (custom packages which don't collide) and setuptools:
 ```
 sudo apt-get update
 sudo apt-get install git wget
-sudo apt-get install build-essential cmake python-empy python3-empy python3-setuptools python3-nose # python-empy and python3-empy from packages.ros.org
-sudo apt-get install cppcheck libopencv-dev
+sudo apt-get install build-essential cppcheck cmake libopencv-dev python-empy python3-empy python3-setuptools python3-nose python3-pip python3-vcstool
 ```
 
 The setuptools version shipped with Ubuntu Trusty is not recent enough - we require at least version 8.2 (see https://bitbucket.org/pypa/setuptools/pull-request/85/):
 ```
-sudo apt-get update
-sudo apt-get install python3-pip
 sudo pip3 install -U setuptools
 ```
 
-Then if you don't already have it, get Dirk's `vcstool`:
-```
-sudo apt-get install python3-vcstool
-```
+### Get ROS 2.0 code
 
 Create a workspace and clone all repos:
 ```
@@ -52,6 +47,75 @@ vcs import ~/ros2_ws/src < ros2.repos
 ```
 
 ### Install one or more DDS implementations
+
+ROS 2.0 builds on top of DDS.
+It is compatible with multiple vendors.
+You can choose to install one or more of the supported versions of DDS.
+
+By default we will demonstrate installing opensplice from OSRF packaged debian packages.
+Details for installing other DDS vendors is below.
+
+#### PrismTech OpenSplice Debian Packages built by OSRF
+
+```
+sudo apt-get update
+sudo apt-get install libopensplice64  # from packages.osrfoundation.org
+```
+
+
+### Build the prototype using the bootstrap script from ament_tools
+
+More info on working with an ament workspace can be found in [this tutorial](Ament-Tutorial).
+
+```
+cd ~/ros2_ws/
+src/ament/ament_tools/scripts/ament.py build --build-tests --symlink-install
+```
+Note: if you are having trouble compiling all examples and this is preventing you from completing a successful build, you can usine `AMENT_IGNORE` is that same manner as [`CATKIN_IGNORE`](https://github.com/ros-infrastructure/rep/blob/master/rep-0128.rst) to ignore the subtree or remove the folder from the workspace. Take for instance: you would like to avoid installing the large opencv library. Well then simply `$ touch AMENT_IGNORE` file in the `cam2image` demo directory to leave it out of the build process.
+
+Optionally build all packages in isolation:
+
+```
+src/ament/ament_tools/scripts/ament.py build --build-tests --symlink-install --isolated
+```
+
+Afterwards source the `local_setup.*` from the `install` / `install_isolated` folder.
+
+Now that you have finished building the workspace, try out the demos. TODO LINKME
+
+## Alternative DDS souces.
+
+#### PrismTech OpenSplice
+
+If you are using a
+
+Add the following line to you `.bashrc` file:
+```
+export PTECH_LICENSE_FILE=path/to/prismtech.lic
+```
+
+Choose one of the following options for PrismTech OpenSplice.
+
+##### Debian packages built by OSRF
+
+```
+sudo apt-get update
+sudo apt-get install libopensplice64  # from packages.osrfoundation.org
+```
+
+Add this to you `~/.bashrc`
+```
+export OSPL_URI=file:///usr/etc/opensplice/config/ospl.xml
+```
+
+##### Official binary packages from PrismTech
+
+Install the packages provided by [OpenSplice](http://www.prismtech.com/dds-community/software-downloads) (we currently use 6.4.1p2).
+Source the `release.com` file to set the `OSPL_HOME` environment variable.
+
+##### Building OpenSplice from source
+
+If you build OpenSplice from source, be sure to remember to following the INSTALL.txt instructions and manually replace the @@INSTALLDIR@@ placeholder in the OpenSplice install/HDE/x86_64.linux/release.com
 
 #### RTI Connext
 
@@ -82,52 +146,6 @@ Also add to your .bashrc `export NDDSHOME=/usr`
 Install the packages provided by [RTI](http://www.rti.com/downloads/connext-files.html#DOWNLOAD) - the Ubuntu 12.04 packages seem to work for us with Ubuntu 14.04.
 Source the `rti_set_bash_5.1.0` file to set the `NDDSHOME` environment variable.
 
-#### PrismTech OpenSplice
-
-Add the following line to you `.bashrc` file:
-```
-export PTECH_LICENSE_FILE=path/to/prismtech.lic
-```
-
-Choose one of the following options for PrismTech OpenSplice.
-
-##### Debian packages built by OSRF
-
-```
-sudo apt-get update
-sudo apt-get install libopensplice64  # from packages.osrfoundation.org
-```
-
-Add this to you `~/.bashrc`
-```
-export OSPL_URI=file:///usr/etc/opensplice/config/ospl.xml
-```
-
-
-##### Official binary packages from PrismTech
-
-Install the packages provided by [OpenSplice](http://www.prismtech.com/dds-community/software-downloads) (we currently use 6.4.1p2).
-Source the `release.com` file to set the `OSPL_HOME` environment variable.
-
-##### Building OpenSplice from source
-
-If you build OpenSplice from source, be sure to remember to following the INSTALL.txt instructions and manually replace the @@INSTALLDIR@@ placeholder in the OpenSplice install/HDE/x86_64.linux/release.com
-
-### Build the prototype using the bootstrap script from ament_tools
-
-```
-cd ~/ros2_ws/
-src/ament/ament_tools/scripts/ament.py build --build-tests --symlink-install
-```
-Note: if you are having trouble compiling all examples and this is preventing you from completing a successful build, you can usine `AMENT_IGNORE` is that same manner as [`CATKIN_IGNORE`](https://github.com/ros-infrastructure/rep/blob/master/rep-0128.rst) to ignore the subtree or remove the folder from the workspace. Take for instance: you would like to avoid installing the large opencv library. Well then simply `$ touch AMENT_IGNORE` file in the `cam2image` demo directory to leave it out of the build process.
-
-Optionally build all packages in isolation:
-
-```
-src/ament/ament_tools/scripts/ament.py build --build-tests --symlink-install --isolated
-```
-
-Afterwards source the `local_setup.*` from the `install` / `install_isolated` folder. 
 
 ## Integration with Sublime Text 3
 
@@ -137,11 +155,11 @@ You might want to use the sublime package to integrate with the ament build syst
 
 ### Multiple Host Interference
 
-If you're running multiple instances on the same network you may get interference. To avoid this you can set the environment variable `ROS_DOMAIN_ID` to a different integer, the default is zero. This will define the DDS domain id for your system. 
+If you're running multiple instances on the same network you may get interference. To avoid this you can set the environment variable `ROS_DOMAIN_ID` to a different integer, the default is zero. This will define the DDS domain id for your system.
 
 #### On OpenSplice
 
-If you are using OpenSplice you will need to change the config file. It should be accessable via `OSPL_URI` in your environment. You can either edit the file in place or make a copy and update your environment variable to point to the new copy. 
+If you are using OpenSplice you will need to change the config file. It should be accessable via `OSPL_URI` in your environment. You can either edit the file in place or make a copy and update your environment variable to point to the new copy.
 
 replace:
 ```
