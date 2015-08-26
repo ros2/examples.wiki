@@ -148,3 +148,7 @@ It's expected to add support for more [build types](https://github.com/ament/ame
 An example of an `ament_python` build is the []`ament_tools` package](https://github.com/ament/ament_tools), where the setup.py is the primary entry point for building.
 
 While a package such as [`rclcpp_examples`](https://github.com/ros2/examples/tree/master/rclcpp_examples) uses the `ament_cmake` build type, and uses CMake as the build tool.
+
+## Tips
+
+If you do not want to build a specific package place an empty file named `AMENT_IGNORE` in the directory and it will not be indexed.

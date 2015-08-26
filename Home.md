@@ -153,6 +153,10 @@ You might want to use the sublime package to integrate with the ament build syst
 
 ## Troubleshooting
 
+### Out of memory
+
+The ros1_bridge in it's current form requires 4Gb of free RAM to compile. If you don't have that amount of RAM available it's suggested to use `AMENT_IGNORE` in that folder and skip it's compilation.
+
 ### Multiple Host Interference
 
 If you're running multiple instances on the same network you may get interference. To avoid this you can set the environment variable `ROS_DOMAIN_ID` to a different integer, the default is zero. This will define the DDS domain id for your system.
