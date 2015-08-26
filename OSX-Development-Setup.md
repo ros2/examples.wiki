@@ -28,6 +28,10 @@ You need the following things installed to build ROS 2:
 
             brew doctor
         Fix any problems that it identifies.
+ 1. Add some extra sources of software for `brew`:
+
+        brew tap osrf/ros2
+        brew tap ros/deps
  1. Use `brew` to install more stuff:
 
         # We're disabling python support in opencv to avoid a dependency on numpy,
