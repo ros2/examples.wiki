@@ -6,6 +6,8 @@
 We support OS X Yosemite (10.10.x)
 
 ## Install prerequisites
+**TODO: Extend these instructions for other DDS implementations, starting with RTI Connext.**
+
 You need the following things installed to build ROS 2:
 
  1. **XCode** *(needed to have a compiler; you probably already have this)*: Fire up the "App Store" application and search for "xcode".  It's a free (if very very large) download.  Install that.
@@ -26,9 +28,22 @@ You need the following things installed to build ROS 2:
 
         # We're disabling python support in opencv to avoid a dependency on numpy,
         # which in turn will want to build gcc 5.2.0, which takes a long time.
-        $ brew install opencv --without-python
-        $ brew install python3 wget cmake cppcheck opensplice
+        brew install opencv --without-python
+        brew install python3 wget cmake cppcheck opensplice
  1. Use `pip3` (**not `pip`**, which will install Python 2.7 packages!) to install more stuff:
 
-        $ pip3 install empy setuptools nose vcstool
+        pip3 install empy setuptools nose vcstool
 
+## Get the ROS 2 code
+Create a workspace and clone all repos:
+
+    mkdir -p ~/ros2_ws/src
+    cd ~/ros2_ws
+    wget https://raw.githubusercontent.com/ros2/examples/master/ros2.repos
+    vcs import ~/ros2_ws/src < ros2.repos
+
+## Build the ROS 2 code
+Run the `ament` tool to build everything (more on using `ament` in [[this tutorial|Ament-Tutorial]]):
+
+    cd ~/ros2_ws/
+    src/ament/ament_tools/scripts/ament.py build --build-tests --symlink-install
