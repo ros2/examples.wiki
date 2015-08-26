@@ -23,10 +23,12 @@ You need the following things installed to build ROS 2:
             Java HotSpot(TM) 64-Bit Server VM (build 25.60-b23, mixed mode)
  1. **brew** *(needed to install more stuff; you probably already have this)*: follow instructions at http://brew.sh/
  1. Use `brew` to install more stuff:
+
         # We're disabling python support in opencv to avoid a dependency on numpy,
         # which in turn will want to build gcc 5.2.0, which takes a long time.
         $ brew install opencv --without-python
         $ brew install python3 wget cmake cppcheck opensplice
  1. Use `pip3` (**not `pip`**, which will install Python 2.7 packages!) to install more stuff:
+
         $ pip3 install empy setuptools nose vcstool
 
