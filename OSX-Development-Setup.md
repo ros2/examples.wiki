@@ -67,10 +67,10 @@ Run the `ament` tool to build everything (more on using `ament` in [[this tutori
 ## Try some examples
 In one terminal, source the setup file and then run a `talker`:
 
-    source ~/ros2_ws/install/setup.bash
+    . ~/ros2_ws/install/setup.bash
     talker
 In another terminal source the setup file and then run a `listener`:
 
-    source ~/ros2_ws/install/setup.bash
+    . ~/ros2_ws/install/setup.bash
     listener
 You should see the `talker` saying that it's `Publishing` messages and the `listener` saying `I heard` those messages.  Hooray!
