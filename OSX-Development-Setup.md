@@ -73,9 +73,9 @@ Run the `ament` tool to build everything (more on using `ament` in [[this tutori
     src/ament/ament_tools/scripts/ament.py build --build-tests --symlink-install
 
 ### Building with the ROS 1 bridge
-The ROS 1 bridge requires a patched version of `rosbag` (for Python 3 compatibility) that has not yet been released.  As a quick workaround, we're going to comment out one line in `rosbag`, build the ROS 1 bridge, then revert that change (to make your ROS 1 `rosbag` package work again.
+The ROS 1 bridge requires a patched version of `rosbag` (for Python 3 compatibility) that has not yet been released.  As a quick workaround, we're going to comment out one line in `rosbag`, build the ROS 1 bridge, then revert that change (to make your ROS 1 `rosbag` package work again).
 
-Also, building the ROS 1 bridge can consume a tremendous amount of memory, which can easily overwhelm a computer if done with parallel compilation enabled.  As such, we recommend first building everything else as usual, then coming back to build the ROS 1 bridge without parallel compilation.
+Also, building the ROS 1 bridge can consume a tremendous amount of memory to the point that it can easily overwhelm a computer if done with parallel compilation enabled.  As such, we recommend first building everything else as usual, then coming back to build the ROS 1 bridge without parallel compilation.
 
 Here are the steps:
 
