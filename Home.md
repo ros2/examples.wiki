@@ -71,7 +71,9 @@ More info on working with an ament workspace can be found in [this tutorial](Ame
 cd ~/ros2_ws/
 src/ament/ament_tools/scripts/ament.py build --build-tests --symlink-install
 ```
-Note: if you are having trouble compiling all examples and this is preventing you from completing a successful build, you can usine `AMENT_IGNORE` is that same manner as [`CATKIN_IGNORE`](https://github.com/ros-infrastructure/rep/blob/master/rep-0128.rst) to ignore the subtree or remove the folder from the workspace. Take for instance: you would like to avoid installing the large opencv library. Well then simply `$ touch AMENT_IGNORE` file in the `cam2image` demo directory to leave it out of the build process.
+Note: if you are having trouble compiling all examples and this is preventing you from completing a successful build, you can usine `AMENT_IGNORE` is that same manner as [`CATKIN_IGNORE`](https://github.com/ros-infrastructure/rep/blob/master/rep-0128.rst) to ignore the subtree or remove the folder from the workspace.
+Take for instance: you would like to avoid installing the large opencv library.
+Well then simply `$ touch AMENT_IGNORE` file in the `cam2image` demo directory to leave it out of the build process.
 
 Optionally build all packages in isolation:
 
@@ -81,7 +83,8 @@ src/ament/ament_tools/scripts/ament.py build --build-tests --symlink-install --i
 
 Afterwards source the `local_setup.*` from the `install` / `install_isolated` folder.
 
-Now that you have finished building the workspace, try out the demos. TODO LINKME
+Now that you have finished building the workspace, try out the demos.
+TODO LINKME
 
 ## Alternative DDS souces.
 
@@ -155,15 +158,20 @@ You might want to use the sublime package to integrate with the ament build syst
 
 ### Out of memory
 
-The ros1_bridge in it's current form requires 4Gb of free RAM to compile. If you don't have that amount of RAM available it's suggested to use `AMENT_IGNORE` in that folder and skip it's compilation.
+The ros1_bridge in it's current form requires 4Gb of free RAM to compile.
+If you don't have that amount of RAM available it's suggested to use `AMENT_IGNORE` in that folder and skip it's compilation.
 
 ### Multiple Host Interference
 
-If you're running multiple instances on the same network you may get interference. To avoid this you can set the environment variable `ROS_DOMAIN_ID` to a different integer, the default is zero. This will define the DDS domain id for your system.
+If you're running multiple instances on the same network you may get interference.
+To avoid this you can set the environment variable `ROS_DOMAIN_ID` to a different integer, the default is zero.
+This will define the DDS domain id for your system.
 
 #### On OpenSplice
 
-If you are using OpenSplice you will need to change the config file. It should be accessable via `OSPL_URI` in your environment. You can either edit the file in place or make a copy and update your environment variable to point to the new copy.
+If you are using OpenSplice you will need to change the config file.
+It should be accessible via `OSPL_URI` in your environment.
+You can either edit the file in place or make a copy and update your environment variable to point to the new copy.
 
 replace:
 ```
@@ -245,4 +253,5 @@ $ sudo install_name_tool -change /usr/local/lib/libtiff.5.dylib /usr/local/Cella
 $ sudo install_name_tool -change /usr/local/lib/libjpeg.8.dylib /usr/local/opt/jpeg/lib/libjpeg.8.dylib /usr/local/Cellar/libtiff/4.0.4/lib/libtiff.5.dylib
 ```
 
-The first command is necessary to avoid things built against the system libjpeg (etc.) from getting the version in /usr/local/lib. The others are updating things built by Homebrew so that they can find the version of libjpeg (etc.) without having them in /usr/local/lib.
+The first command is necessary to avoid things built against the system libjpeg (etc.) from getting the version in /usr/local/lib.
+The others are updating things built by Homebrew so that they can find the version of libjpeg (etc.) without having them in /usr/local/lib.

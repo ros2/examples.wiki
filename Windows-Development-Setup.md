@@ -121,13 +121,13 @@ Also, for now you'll need to patch OpenSplice with this diff:
 --- C:\dev\opensplice\HDE\x86_64.win64\include\include\os_stdlib.h
 +++ (clipboard)
 @@ -66,7 +66,9 @@
- 
+
  #define MAXHOSTNAMELEN MAX_HOSTNAME_LEN
- 
+
 +#if _MSC_VER < 1900
  OS_API extern int snprintf(char *s, size_t n, const char *format, ...);
 +#endif
- 
+
  OS_API extern char *optarg;
  OS_API extern int optind, opterr;
 ```

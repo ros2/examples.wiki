@@ -13,8 +13,6 @@ The source can be found in [ament github orgainization](https://github.com/ament
 
 ## Prerequisites
 
-
-
 ## Basics
 
 An ament workspace is a directory with a particular structure.
@@ -63,7 +61,8 @@ src/ament/ament_tools/scripts/ament.py build --build-tests --symlink-install
 
 ## Run the unit tests
 
-Ament has unit testing and system tests integrated. To run the unit tests you just built, with the `--build-tests` option above, run the following.
+Ament has unit testing and system tests integrated.
+To run the unit tests you just built, with the `--build-tests` option above, run the following.
 
 ```
 src/ament/ament_tools/scripts/ament.py test --skip-build
@@ -80,7 +79,9 @@ These files will both add the required elements to your path and library paths a
 . install/local_setup.bash
 ```
 
-NB: This is slightly different than catkin. The `local_setup.*` file is slightly different that the `setup.*` file in that it will only apply settings from the current workspace. `setup.*` will recursively set parameters.
+NB: This is slightly different than catkin.
+The `local_setup.*` file is slightly different that the `setup.*` file in that it will only apply settings from the current workspace.
+`setup.*` will recursively set parameters.
 
 ## Try a demo
 
@@ -101,7 +102,7 @@ kill %1
 
 ## Develop your own package
 
-Ament uses the same package.xml as catking defined in [REP 140](http://www.ros.org/reps/rep-0140.html).
+Ament uses the same package.xml as catkin defined in [REP 140](http://www.ros.org/reps/rep-0140.html).
 
 You can create your own package inside the `src` directory however it is recommended to use an overlay when
 

@@ -52,7 +52,7 @@ You need the following things installed to build ROS 2:
   * When you get to the step where you call `rosinstall_generator` to get the source code, here's an alternate invocation that brings in just the minimum required to produce a useful bridge:
 
             rosinstall_generator catkin common_msgs roscpp rosmsg --rosdistro indigo --deps --wet-only --tar > indigo-ros2-bridge-deps.rosinstall
-            wstool init -j8 src indigo-ros2-bridge-deps.rosinstall 
+            wstool init -j8 src indigo-ros2-bridge-deps.rosinstall
     Otherwise, just follow the normal instructions, then source the resulting `install_isolated/setup.bash` before proceeding here to build ROS 2.
 
 
@@ -73,9 +73,11 @@ Run the `ament` tool to build everything (more on using `ament` in [[this tutori
     src/ament/ament_tools/scripts/ament.py build --build-tests --symlink-install
 
 ### Building with the ROS 1 bridge
-The ROS 1 bridge requires a patched version of `rosbag` (for Python 3 compatibility) that has not yet been released.  As a quick workaround, we're going to comment out one line in `rosbag`, build the ROS 1 bridge, then revert that change (to make your ROS 1 `rosbag` package work again).
+The ROS 1 bridge requires a patched version of `rosbag` (for Python 3 compatibility) that has not yet been released.
+As a quick workaround, we're going to comment out one line in `rosbag`, build the ROS 1 bridge, then revert that change (to make your ROS 1 `rosbag` package work again).
 
-Also, building the ROS 1 bridge can consume a tremendous amount of memory to the point that it can easily overwhelm a computer if done with parallel compilation enabled.  As such, we recommend first building everything else as usual, then coming back to build the ROS 1 bridge without parallel compilation.
+Also, building the ROS 1 bridge can consume a tremendous amount of memory to the point that it can easily overwhelm a computer if done with parallel compilation enabled.
+As such, we recommend first building everything else as usual, then coming back to build the ROS 1 bridge without parallel compilation.
 
 Here are the steps:
 
@@ -89,7 +91,7 @@ Here are the steps:
     src/ament/ament_tools/scripts/ament.py build --build-tests --symlink-install --only ros1_bridge --make-flags -j1
     # Un-patch rosbag to put back the non-Python3-compatible line
     sed -i '' 's/#import roslz4/import roslz4/' $ROS_ROOT/../../lib/python2.7/site-packages/rosbag/bag.py
-    
+
 ## Try some examples
 In one terminal, source the setup file and then run a `talker`:
 
@@ -99,7 +101,8 @@ In another terminal source the setup file and then run a `listener`:
 
     . ~/ros2_ws/install/setup.bash
     listener
-You should see the `talker` saying that it's `Publishing` messages and the `listener` saying `I heard` those messages.  Hooray!
+You should see the `talker` saying that it's `Publishing` messages and the `listener` saying `I heard` those messages.
+Hooray!
 
 ## Maintainer notes
 To build a binary package for distribution, follow the steps described above, then:
