@@ -3,7 +3,7 @@
 # Installing ROS 2 from source on OS X
 
 ## System requirements
-We support OS X Yosemite (10.10.x)
+We support OS X Yosemite (10.10.x).
 
 ## Install prerequisites
 **TODO: Extend these instructions for other DDS implementations, starting with RTI Connext.**
@@ -14,7 +14,7 @@ You need the following things installed to build ROS 2:
   * Go to http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
   * Accept the license terms and download the "Mac OS X x64" version of the `.dmg` file.
   * Install from the `.dmg`.
-  * *Optional*: in a terminal, check that you have a `jni.h` and that your version of `java` is 1.8:
+  * *Optional*: check that you have a `jni.h` and that your version of `java` is 1.8:
 
             $ find /Library/Java | grep jni.h
             /Library/Java/JavaVirtualMachines/jdk1.8.0_60.jdk/Contents/Home/include/jni.h
@@ -63,3 +63,14 @@ Run the `ament` tool to build everything (more on using `ament` in [[this tutori
 
     cd ~/ros2_ws/
     src/ament/ament_tools/scripts/ament.py build --build-tests --symlink-install
+
+## Try some examples
+In one terminal, source the setup file and then run a `talker`:
+
+    source ~/ros2_ws/install/setup.bash
+    talker
+In another terminal source the setup file and then run a `listener`:
+
+    source ~/ros2_ws/install/setup.bash
+    listener
+You should see the `talker` saying that it's `Publishing` messages and the `listener` saying `I heard` those messages.  Hooray!
