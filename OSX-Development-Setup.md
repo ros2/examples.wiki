@@ -1,5 +1,3 @@
-# UNDER CONSTRUCTION
-
 # Installing ROS 2 from source on OS X
 
 ## System requirements
