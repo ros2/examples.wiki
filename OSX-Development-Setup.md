@@ -8,7 +8,7 @@ We support OS X Yosemite (10.10.x).
 
 You need the following things installed to build ROS 2:
 
- 1. **Java Development Kit (JDK)** *(currently required to compile the OpenSplice DDS implementation; that requirement will probably go away in the future)*:
+ 1. **Java Development Kit (JDK)** *(currently required to compile the OpenSplice DDS implementation; that requirement might go away in the future, e.g., if we disable building their Java bindings)*:
   * Go to http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
   * Accept the license terms and download the "Mac OS X x64" version of the `.dmg` file.
   * Install from the `.dmg`.
