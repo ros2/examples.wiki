@@ -105,6 +105,6 @@ You should see the `talker` saying that it's `Publishing` messages and the `list
 To build a binary package for distribution, follow the steps described above, then:
 
     mv install ros2
-    tar cvf ros2-package-osx.tar ros2
+    tar cvfL ros2-package-osx.tar ros2
     bzip2 ros2-package-osx.tar
 Ship it!
