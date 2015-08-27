@@ -47,6 +47,14 @@ You need the following things installed to build ROS 2:
  1. Use `pip3` (**not `pip`**, which will install Python 2.7 packages!) to install more stuff:
 
         pip3 install empy setuptools nose vcstool
+ 1. *Optional*: if you want to build the ROS 1<->2 bridge, then you must also install ROS 1:
+  * Start the normal install instructions: http://wiki.ros.org/indigo/Installation/OSX/Homebrew/Source
+  * When you get to the step where you call `rosinstall_generator` to get the source code, here's an alternate invocation that brings in just the minimum required to produce a useful bridge:
+
+        rosinstall_generator catkin common_msgs roscpp rosmsg --rosdistro indigo --deps --wet-only --tar > indigo-ros2-bridge-deps.rosinstall
+        wstool init -j8 src indigo-ros2-bridge-deps.rosinstall 
+    Otherwise, just follow the normal instructions, then source the resulting `install_isolated/setup.bash` before proceeding here to build ROS 2.
+
 
 ## Get the ROS 2 code
 Create a workspace and clone all repos:
