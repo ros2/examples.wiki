@@ -100,3 +100,11 @@ In another terminal source the setup file and then run a `listener`:
     . ~/ros2_ws/install/setup.bash
     listener
 You should see the `talker` saying that it's `Publishing` messages and the `listener` saying `I heard` those messages.  Hooray!
+
+## Maintainer notes
+To build a binary package for distribution, follow the steps described above, then:
+
+    mv install ros2
+    tar cvf ros2-package-osx.tar
+    bzip2 ros2-package-osx.tar
+Ship it!
