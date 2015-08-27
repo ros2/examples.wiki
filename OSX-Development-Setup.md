@@ -85,7 +85,7 @@ Here are the steps:
     touch src/ros2/ros1_bridge/AMENT_IGNORE
     src/ament/ament_tools/scripts/ament.py build --build-tests --symlink-install
     # Un-ignore ros1_bridge and build it, non-parallel
-    rm src/ros2/ros1_bridge/ros1_bridge/AMENT_IGNORE
+    rm src/ros2/ros1_bridge/AMENT_IGNORE
     src/ament/ament_tools/scripts/ament.py build --build-tests --symlink-install --only ros1_bridge --make-flags -j1
     # Un-patch rosbag to put back the non-Python3-compatible line
     sed -i '' 's/#import roslz4/import roslz4/' $ROS_ROOT/../../lib/python2.7/site-packages/rosbag/bag.py
