@@ -24,7 +24,7 @@ You need the following things installed to build ROS 2:
             Java HotSpot(TM) 64-Bit Server VM (build 25.60-b23, mixed mode)
  1. **brew** *(needed to install more stuff; you probably already have this)*:
   * Follow installation instructions at http://brew.sh/
-  * Check that `brew` is happy with your system configuration by running:
+  * *Optional*: Check that `brew` is happy with your system configuration by running:
 
             brew doctor
         Fix any problems that it identifies.
@@ -38,6 +38,14 @@ You need the following things installed to build ROS 2:
         # which in turn will want to build gcc 5.2.0, which takes a long time.
         brew install opencv --without-python
         brew install python3 wget cmake cppcheck opensplice gtest
+    *Optional*: Make sure that you have `gtest` 1.7:
+
+        $ brew info gtest
+        ros/deps/gtest: stable 1.7.0
+        http://code.google.com/p/googletest/
+        /usr/local/Cellar/gtest/1.7.0 (32 files, 1.2M) *
+          Built from source
+        From: https://github.com/ros/homebrew-deps/blob/master/gtest.rb
  1. Use `pip3` (**not `pip`**, which will install Python 2.7 packages!) to install more stuff:
 
         pip3 install empy setuptools nose vcstool
